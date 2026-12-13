@@ -1,20 +1,62 @@
-# RoleLens
+# ![RoleLens · Resume analysis](.github/rolelens.svg)
 
-A resume analysis workspace for comparing real job descriptions with selectable PDF, DOCX, TXT or pasted resume text. Open **Sample report** for a computed example. **Load example** makes the inputs editable.
+[**All projects**](PORTFOLIO.md)  /  [FinSight](https://github.com/abhilfc443/Project) · **RoleLens** · [CampusConnect](https://github.com/abhilfc443/CampusConnect)
 
-## Workflows
+**RoleLens** compares a resume with a job description in the browser. It separates core requirements from preferred skills, explains each part of the score and lets you compare revisions.
 
-- Review five weighted match factors, five ATS categories, core and preferred gaps, keyword evidence, strengths, suggested edits and a printable report.
-- Track average and best scores, search and sort history, compare two reports, and reuse or delete resumes and jobs independently.
-- Analysis runs in the browser. Each analysis automatically saves a report and reusable text in the selected workspace. No original binary is stored. Browser storage is the default and is visible to others using the same browser profile. Deleting one record leaves related records intact.
-- The private Sites deployment offers optional account storage via ChatGPT sign-in and R2. The server scopes records to the trusted Sites identity and checks versions on writes. Switching storage does not copy records. The public static build only uses browser storage. Never expose the Worker without a trusted gateway that replaces identity headers.
+[Quick start](#quick-start) · [Scoring](#how-scoring-works) · [Source guide](#source-guide) · [Download ZIP](https://codeload.github.com/abhilfc443/Projects/zip/refs/heads/main)
 
-## Scoring and limits
+## Quick start
 
-Skills 40, experience 20, keywords 15, education 10, TF-IDF cosine similarity 15. Omitted criteria are excluded and the remaining weights normalized. Experience and degree detection are approximate. Dates can include education. English keyword rules cannot reliably infer proficiency or understand every alternative. Editing prompts require applicant review. ATS checks estimate textual readability, not employer decisions or visual layout. No remote language model is used.
+The repository includes a [static build](dist). With Python 3 installed, run this command from the repository root.
 
-Files up to 5 MB, PDFs up to 30 pages, extracted text up to 80,000 characters. Scans require OCR. Account writes are limited to four million JSON characters per workspace. Browser quotas vary.
+```sh
+python3 -m http.server 4173 --bind 127.0.0.1 --directory dist
+```
 
-## Development
+Open [localhost on port 4173](http://127.0.0.1:4173) and choose **Sample report**. The example matches six skills, flags TypeScript and testing as core gaps, and lists AWS and Next.js as preferred skills. Choose **Load example** to edit the inputs.
 
-Node 22 or newer. Run `npm ci`, `npm test`, then `npm run build`. Serve the generated dist directory over HTTP for local-only use. The Worker entry is generated at dist/server/index.js with the static assets embedded. See engine.js for scoring, app.js for interaction logic and worker.js for account storage.
+## How scoring works
+
+| Factor | Weight | What the engine compares |
+| --- | ---: | --- |
+| Skills | 40% | Required and preferred skills, including known aliases |
+| Experience | 20% | Estimated years against the stated minimum |
+| Keywords | 15% | Coverage of distinct job description terms |
+| Education | 10% | Detected degree against the requested level |
+| Text similarity | 15% | TF-IDF cosine similarity across the two documents |
+
+The engine excludes missing criteria and rescales the remaining weights. A separate ATS audit checks section structure, contact details, action verbs, measurable outcomes and text readability.
+
+English keyword rules can miss synonyms or skill alternatives. Dates can include education, and degree detection is approximate. The audit cannot assess visual layout or predict a hiring decision. Review suggested edits for accuracy before using them. Analysis runs locally without a remote language model.
+
+## Reports and privacy
+
+- **Analyzer** accepts pasted text, TXT, DOCX and PDFs with selectable text. Files can be up to 5 MB, PDFs up to 30 pages and extracted text up to 80,000 characters. Scans need OCR first.
+- **Dashboard and history** show average and best scores. Search or sort past analyses, compare two reports and print results.
+- **Library** lets you reuse or delete a resume or job description. Each analysis saves a report and reusable text. Original file binaries are discarded. Deleting one record leaves related records intact.
+- **Storage** defaults to the browser profile, where other users of that profile may see your records. The static build uses browser storage only. Browser quotas vary.
+
+The private hosted version offers ChatGPT sign-in and account storage in R2. Writes use version checks and have a limit of four million JSON characters per workspace. Switching storage does not copy records. The Worker relies on a trusted gateway that replaces identity headers. Never expose it directly.
+
+## Source guide
+
+| Source | Responsibility |
+| --- | --- |
+| [engine.js](engine.js) | Skill matching, weighted scoring and ATS checks |
+| [app.js](app.js) | PDF.js and DOCX extraction, reports, comparison and storage controls |
+| [worker.js](worker.js) | Account isolation and versioned storage |
+| [engine.test.js](engine.test.js) · [worker.test.js](worker.test.js) | Scoring cases and workspace isolation |
+| [build.js](build.js) | Static bundle and hosted Worker build |
+
+### Development
+
+Use Node.js 22 or newer to run the tests and rebuild the application.
+
+```sh
+npm ci
+npm test
+npm run build
+```
+
+Serve `dist` as shown in [Quick start](#quick-start). The build also produces `dist/server/index.js` with embedded static assets for the hosted version.

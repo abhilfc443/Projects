@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="232" viewBox="0 0 1200 232" role="img" aria-labelledby="title">
+  <title id="title">Selected projects · @abhilfc443</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".35">
+      <stop stop-color="#111827"/>
+      <stop offset="1" stop-color="#213251"/>
+    </linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#f8cc96" opacity=".23"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1200" height="232" rx="23"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="232" fill="url(#bg)"/>
+    <circle cx="962" cy="116" r="227" fill="url(#dots)"/>
+    <g fill="none" stroke="#94bbff" stroke-width="1.5" opacity=".15">
+      <circle cx="962" cy="116" r="225"/>
+      <circle cx="962" cy="116" r="263"/>
+    </g>
+    <g font-family="Inter, Arial, Liberation Sans, sans-serif">
+      <path d="M60 63H93" stroke="#f8cc96" stroke-width="5" stroke-linecap="round"/>
+      <text x="112" y="71" font-size="24" fill="#f8cc96" font-weight="700" letter-spacing="3">@abhilfc443</text>
+      <text x="54" y="166" font-size="75" font-weight="700" fill="#ffffff" letter-spacing="-2">Selected projects</text>
+    </g>
+    <g transform="translate(840 129) rotate(-13)">
+      <rect x="-42" y="-36" width="84" height="84" rx="23" fill="#050d25" opacity=".38"/>
+      <rect x="-42" y="-42" width="84" height="84" rx="23" fill="#d6f79a"/>
+      <g fill="none" stroke="#0b2826" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-15 -1 0 -15 15 -1 M-15 15 0 1 15 15"/></g>
+    </g>
+    <g transform="translate(958 101) rotate(3)">
+      <rect x="-42" y="-36" width="84" height="84" rx="23" fill="#050d25" opacity=".38"/>
+      <rect x="-42" y="-42" width="84" height="84" rx="23" fill="#cebfff"/>
+      <g fill="none" stroke="#191932" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="-6" cy="-6" r="15"/><circle cx="6" cy="6" r="15"/></g>
+    </g>
+    <g transform="translate(1076 129) rotate(14)">
+      <rect x="-42" y="-36" width="84" height="84" rx="23" fill="#050d25" opacity=".38"/>
+      <rect x="-42" y="-42" width="84" height="84" rx="23" fill="#9ed4ff"/>
+      <g fill="none" stroke="#101a37" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="m-23 -6 23 -12 23 12 -23 12Z M-15 -1v10q14 14 30 0v-10 M22 -6v18"/><circle cx="22" cy="15" r="2"/></g>
+    </g>
+  </g>
+</svg>
