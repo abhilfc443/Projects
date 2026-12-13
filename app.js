@@ -683,7 +683,7 @@ function show(r, d, saved = false, example = false) {
   $('result').innerHTML = `<div class="summary">
  <div><span class="eyebrow">${example ? 'Sample report · ' : ''}${r.score >= 80 ? 'Strong match' : r.score >= 55 ? 'Partial match' : 'Limited match'}</span><h1>${esc(r.title)}</h1><p>${[r.company, r.filename, r.date].filter(Boolean).map(esc).join(' · ')}</p>
  <div class="facts"><button data-go="skills">${r.found.length} matched skills</button><button data-go="skills">${r.gaps.length} core gaps</button><button data-go="skills">${r.coverage}% keywords</button></div></div>
- <div class="rings">${ring(r.score, 'Job match', '#ff8750')}${ring(r.ats, 'ATS readiness', '#6edcb4')}</div></div>
+ <div class="rings">${ring(r.score, 'Job match', '#65b5ff')}${ring(r.ats, 'ATS readiness', '#4ce5c8')}</div></div>
  <div class="report-tabs" role="group" aria-label="Report sections">${sections.map(([id, label]) => `<button data-tab="${id}">${label}</button>`).join('')}</div>
  ${sections.map(([id, , html]) => `<div class="pane ${id === 'practice' ? '' : 'panels'}" id="pane-${id}">${html}</div>`).join('')}`
   function select(id) {

@@ -1,10 +1,12 @@
-# ![RoleLens · Resume analysis](.github/rolelens.svg)
+# ![RoleLens Ocean · Resume analysis](.github/rolelens.svg)
 
 [**All projects**](PORTFOLIO.md)  /  [FinSight](https://github.com/abhilfc443/Project) · **RoleLens** · [CampusConnect](https://github.com/abhilfc443/CampusConnect)
 
+**RoleLens Ocean** uses a blue and teal palette in light and dark modes. The [original orange edition](https://github.com/abhilfc443/Projects/tree/main) remains on `main`. The two hosted editions keep separate records.
+
 **RoleLens** compares a resume with a job description in the browser. It separates core requirements from preferred skills, explains each part of the score and lets you compare revisions.
 
-[Quick start](#quick-start) · [Scoring](#how-scoring-works) · [Source guide](#source-guide) · [Download ZIP](https://codeload.github.com/abhilfc443/Projects/zip/refs/heads/main)
+[Quick start](#quick-start) · [Scoring](#how-scoring-works) · [Source guide](#source-guide) · [Download ZIP](https://codeload.github.com/abhilfc443/Projects/zip/refs/heads/ocean)
 
 ## Quick start
 

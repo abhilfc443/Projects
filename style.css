@@ -11,21 +11,23 @@
   display: none !important;
 }
 body {
-  --bg: #f7f7f5;
+  --bg: #f3f7fb;
   --surface: #fff;
-  --ink: #222320;
-  --body: #545652;
-  --muted: #696c67;
-  --line: #e3e3df;
-  --soft: #f4f4f1;
-  --accent: #ce400d;
-  --main: #d9410d;
-  --tint: #fff0e8;
-  --wash: #fffaf6;
-  --dash: #efaf8c;
-  --good: #16745c;
-  --mint: #e4f6ee;
-  --shadow: 0 2px 4px #29241404, 0 6px 18px #392a1205;
+  --ink: #102640;
+  --body: #394f69;
+  --muted: #536981;
+  --line: #dce5ef;
+  --soft: #edf3f9;
+  --accent: #0758b9;
+  --sea: #00796f;
+  --sea-light: #dff8f5;
+  --main: #0960ce;
+  --tint: #e5f1ff;
+  --wash: #f5faff;
+  --dash: #85b8ee;
+  --good: #007468;
+  --mint: #ddf8f2;
+  --shadow: 0 2px 4px #0f376006, 0 6px 18px #0b3a6c08;
   color: var(--ink);
   background: var(--bg);
   margin: 0;
@@ -38,20 +40,22 @@ body {
 }
 body.dark {
   color-scheme: dark;
-  --bg: #151615;
-  --surface: #20211f;
-  --ink: #f9f7f4;
-  --body: #d2d3cf;
-  --muted: #b3b4af;
-  --line: #393b37;
-  --soft: #2c2e2a;
-  --tint: #482c20;
-  --wash: #28231f;
-  --dash: #9f5e41;
-  --accent: #ff9668;
-  --mint: #153c31;
-  --good: #75e3bc;
-  --shadow: 0 3px 18px #06060215;
+  --bg: #081425;
+  --surface: #102138;
+  --ink: #f2f8ff;
+  --body: #d0e0f0;
+  --muted: #a7bdd4;
+  --line: #2a405b;
+  --soft: #182f4b;
+  --tint: #14365b;
+  --wash: #0e2945;
+  --dash: #447cb5;
+  --accent: #82c6ff;
+  --sea: #59e4d5;
+  --sea-light: #123c46;
+  --mint: #0d3a40;
+  --good: #5de5d2;
+  --shadow: 0 3px 18px #020e211c;
 }
 button,
 input,
@@ -102,7 +106,7 @@ button:disabled {
 button:focus-visible,
 summary:focus-visible,
 a:focus-visible {
-  outline: 3px solid #f9895f;
+  outline: 3px solid #2687e9;
   outline-offset: 3px;
 }
 button svg,
@@ -124,30 +128,30 @@ a {
 .outline {
   border-color: var(--line);
   background: var(--surface);
-  box-shadow: 0 2px 3px #28200f06;
+  box-shadow: 0 2px 3px #0c2e5109;
   color: var(--ink);
 }
 .outline:hover,
 .primary:hover,
 #drop:hover b {
-  box-shadow: 0 3px 10px #a83c101b;
+  box-shadow: 0 3px 10px #0758ba1c;
   border-color: var(--dash);
 }
 .primary {
-  border: 1px solid #df430d;
+  border: 1px solid #075abe;
   background: var(--main);
   color: white;
   box-shadow:
     inset 0 1px #ffffff2e,
-    0 3px 7px #c4471829;
+    0 3px 7px #055fcd31;
   padding: 13px 21px;
   font-size: 1rem;
   font-weight: 680;
 }
 .primary:hover {
-  background: #cc3908;
+  background: #074ea7;
   color: white;
-  border-color: #c6370a;
+  border-color: #014497;
   transform: translateY(-1px);
 }
 .icon {
@@ -318,7 +322,7 @@ p {
   height: 0.76em;
   margin-left: 6px;
   vertical-align: top;
-  color: #ff652c;
+  color: #00ad9d;
   transform: translateY(-0.11em);
 }
 .intro .actions {
@@ -327,7 +331,9 @@ p {
 #demo {
   color: var(--body);
 }
-#demo svg,
+#demo svg {
+  color: var(--sea);
+}
 #sample svg {
   color: var(--accent);
 }
@@ -363,6 +369,12 @@ article {
   gap: 12px;
   font-size: 1.35rem;
 }
+.inputs article:nth-child(2) .tile,
+#profile span {
+  color: var(--sea);
+  background: var(--sea-light);
+  border-color: transparent;
+}
 .tile svg {
   width: 22px;
   height: 22px;
@@ -397,8 +409,8 @@ article {
   color: var(--ink);
   background: var(--surface);
   box-shadow:
-    0 1px 5px #1e1e1614,
-    0 0 1px #1e1e1621;
+    0 1px 5px #081c3715,
+    0 0 1px #081c3721;
 }
 .inputs {
   --input-height: clamp(291px, 34vh, 349px);
@@ -474,11 +486,11 @@ textarea,
   width: 100%;
   outline: none;
   font-size: 0.975rem;
-  box-shadow: inset 0 1px 2px #170e0a04;
+  box-shadow: inset 0 1px 2px #02153006;
 }
 select {
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23898780' stroke-width='1.7'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%2358708c' stroke-width='1.7'/%3E%3C/svg%3E");
   background-position: right 12px center;
   background-repeat: no-repeat;
   padding-right: 36px;
@@ -515,7 +527,7 @@ select:focus,
 textarea:focus,
 .field:focus-within {
   border-color: var(--main);
-  box-shadow: 0 0 0 3px #f7501618;
+  box-shadow: 0 0 0 3px #086ad91a;
 }
 .caption {
   padding: 8px 17px;
@@ -601,13 +613,13 @@ dialog {
   border: none;
   border-radius: 23px;
   background: var(--surface);
-  box-shadow: 0 22px 100px #09070330;
+  box-shadow: 0 22px 100px #03172e3a;
   padding: 32px;
   max-height: 89dvh;
   overflow-wrap: anywhere;
 }
 dialog::backdrop {
-  background: #13130f65;
+  background: #05162b77;
   backdrop-filter: blur(4px);
 }
 #close {
@@ -647,7 +659,7 @@ dialog[open],
 .summary {
   border-radius: 22px;
   background:
-    radial-gradient(ellipse at 85% 160%, #623528, transparent 63%), #252524;
+    radial-gradient(ellipse at 85% 160%, #075d70, transparent 63%), #092648;
   color: white;
   display: flex;
   align-items: center;
@@ -664,11 +676,11 @@ dialog[open],
   font-size: 0.82rem;
   letter-spacing: 0.115em;
   text-transform: uppercase;
-  color: #ffa578;
+  color: #60e6d4;
   font-weight: 700;
 }
 .summary p {
-  color: #d6d3d0;
+  color: #cbdff1;
 }
 .facts,
 .rings,
@@ -682,7 +694,7 @@ dialog[open],
   flex-wrap: wrap;
 }
 .facts button {
-  color: #f4efeb;
+  color: #eaf6ff;
   background: #ffffff12;
   font-size: 0.875rem;
   font-weight: 510;
@@ -716,7 +728,7 @@ dialog[open],
   border-radius: 50%;
   width: calc(100% - 16px);
   height: calc(100% - 16px);
-  background: #292725;
+  background: #0b294b;
   font-size: 1.92rem;
   letter-spacing: -0.07em;
   font-variant-numeric: tabular-nums;
@@ -793,14 +805,14 @@ progress::-webkit-progress-bar {
   background: var(--soft);
 }
 progress::-webkit-progress-value {
-  background: #fa6b32;
+  background: #1981ed;
   border-radius: 20px;
 }
 .audit progress::-webkit-progress-value {
-  background: #24a085;
+  background: #0aa999;
 }
 progress::-moz-progress-bar {
-  background: #fa6b32;
+  background: #1981ed;
   border-radius: 20px;
 }
 .todo {
@@ -1370,10 +1382,10 @@ dialog .tick:has(:checked) {
     --body: #333;
     --line: #ddd;
     --soft: #eee;
-    --accent: #a03511;
-    --good: #136249;
-    --mint: #eefbf5;
-    --tint: #fff3e9;
+    --accent: #084e9d;
+    --good: #066456;
+    --mint: #eefbf9;
+    --tint: #ecf6ff;
     --shadow: none;
     background: white;
     color: #191919;
