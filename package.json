@@ -1,11 +1,11 @@
 {
   "name": "rolelens",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Compare resumes with job requirements, verify evidence and track revisions locally.",
   "scripts": {
-    "test": "node --test engine.test.js worker.test.js",
-    "build": "node build.js"
+    "test": "node build.js && node --test engine.test.js worker.test.js ui.test.js",
+    "build": "node build.js",
+    "dev": "node build.js && node dev.js"
   },
   "keywords": [],
   "author": "",
@@ -17,5 +17,8 @@
     "fflate": "^0.8.4",
     "lucide": "^1.91.0",
     "pdfjs-dist": "^4.10.38"
+  },
+  "devDependencies": {
+    "jsdom": "^31.2.0"
   }
 }

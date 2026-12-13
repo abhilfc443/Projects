@@ -29,7 +29,7 @@
     </g>
     <g transform="translate(958 101) rotate(3)">
       <rect x="-42" y="-36" width="84" height="84" rx="23" fill="#050d25" opacity=".38"/>
-      <rect x="-42" y="-42" width="84" height="84" rx="23" fill="#cebfff"/>
+      <rect x="-42" y="-42" width="84" height="84" rx="23" fill="#ff9563"/>
       <g fill="none" stroke="#191932" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="-6" cy="-6" r="15"/><circle cx="6" cy="6" r="15"/></g>
     </g>
     <g transform="translate(1076 129) rotate(14)">

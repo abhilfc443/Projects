@@ -9,7 +9,7 @@ Track spending, plan bills and test how a change in monthly expenses affects the
 
 ## [RoleLens](https://github.com/abhilfc443/Projects) · Resume analysis
 
-Compare a resume with a job description in the browser. See which requirements the resume supports, inspect the scoring rules and compare two versions side by side.
+Compare a resume with a job description in the browser. Inspect skill evidence, rescore edits, export a Word resume and practice interview questions tailored to the role.
 
 **JavaScript · PDF.js · fflate · TF-IDF**<br>
 [Sample report guide](https://github.com/abhilfc443/Projects#quick-start) · [Explore the scoring engine](engine.js) · [Tests](engine.test.js) · [Download ZIP](https://codeload.github.com/abhilfc443/Projects/zip/refs/heads/main)
