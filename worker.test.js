@@ -25,3 +25,16 @@ test('isolate workspaces and reject stale or foreign writes',async()=>{
  assert.deepEqual((await (await request('alice')).json()).data,body.data)
  assert.equal((await request('alice',body)).status,409)
 })
+test('reject invalid workspace payloads without overwriting saved data',async()=>{
+ const user='editor'
+ const saved={version:'',data:[{title:'Keep'}]}
+ const {version}=await (await request(user,saved)).json()
+ for(const raw of ['null','{', '{"data":{},"version":""}']){
+   const res=await worker.fetch(new Request('https://role.test/api/workspace',{
+     method:'PUT',body:raw,headers:{origin:'https://role.test','content-type':'application/json','oai-authenticated-user-id':user}
+   }),env)
+   assert.equal(res.status,400)
+ }
+ const updated=await request(user,{version,data:[]})
+ assert.equal(updated.status,200)
+})

@@ -20,7 +20,7 @@ export default {
  if(raw.length>4000000)return reply({},413)
  let body
  try{body=JSON.parse(raw)}catch{return reply({},400)}
- if(!Array.isArray(body.data)||typeof body.version!=='string')return reply({},400)
+ if(!body || !Array.isArray(body.data)||typeof body.version!=='string')return reply({},400)
  const file=await env.BUCKET.put(key,JSON.stringify(body.data),{onlyIf:body.version?{etagMatches:body.version}:{etagDoesNotMatch:'*'}})
  return file?reply({version:file.etag}):reply({},409)
  }
