@@ -1,3 +1,31 @@
+const MAX_WORKSPACE_CHARS = 4_000_000
+
+// Bound memory while preserving the existing UTF-16 character limit, including
+// when a client omits Content-Length or splits a multibyte character across chunks.
+async function readWorkspace(request) {
+ const length = request.headers.get('content-length')
+ if(length && Number(length)>MAX_WORKSPACE_CHARS*3)return null
+ if(!request.body)return ''
+ const reader=request.body.getReader()
+ const decoder=new TextDecoder()
+ let raw=''
+ try {
+   while(true){
+     const {value,done}=await reader.read()
+     if(done)break
+     raw+=decoder.decode(value,{stream:true})
+     if(raw.length>MAX_WORKSPACE_CHARS){
+       await reader.cancel().catch(()=>{})
+       return null
+     }
+   }
+   raw+=decoder.decode()
+   return raw.length>MAX_WORKSPACE_CHARS?null:raw
+ } finally {
+   reader.releaseLock()
+ }
+}
+
 export default {
  async fetch(request,env){
  const url=new URL(request.url)
@@ -16,8 +44,9 @@ export default {
  return reply({email:request.headers.get('oai-authenticated-user-email'),version:file?.etag||'',data:file?await file.json():[]})
  }
  if(request.method!=='PUT'||request.headers.get('origin')!==url.origin||request.headers.get('content-type')!=='application/json')return reply({},403)
- const raw=await request.text()
- if(raw.length>4000000)return reply({},413)
+ let raw
+ try{raw=await readWorkspace(request)}catch{return reply({},400)}
+ if(raw===null)return reply({},413)
  let body
  try{body=JSON.parse(raw)}catch{return reply({},400)}
  if(!body || !Array.isArray(body.data)||typeof body.version!=='string')return reply({},400)
